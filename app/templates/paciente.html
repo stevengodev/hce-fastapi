@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Historia Clínica{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Historia Clínica del Paciente</h2>
+
+<!-- Selector por rango de fechas -->
+<form method="get" class="row g-3 mb-4">
+    <div class="col-md-4">
+        <label>Desde</label>
+        <input type="date" name="desde" class="form-control" value="{{ desde }}">
+    </div>
+    <div class="col-md-4">
+        <label>Hasta</label>
+        <input type="date" name="hasta" class="form-control" value="{{ hasta }}">
+    </div>
+    <div class="col-md-4 d-flex align-items-end">
+        <button class="btn btn-primary w-100">Filtrar</button>
+    </div>
+</form>
+
+<!-- Tabla de historial médico -->
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Fecha</th>
+            <th>Entidad de salud</th>
+            <th>Motivo / Diagnóstico</th>
+            <th>Tratamiento</th>
+            <th>Observaciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% if historial %}
+            {% for atencion in historial %}
+            <tr>
+                <td>{{ atencion.fecha_ingreso }}</td>
+                <td>{{ atencion.entidad_salud }}</td>
+                <td>
+                    {% for diag in atencion.diagnosticos %}
+                        {{ diag.diagnostico_ingreso }}<br>
+                    {% endfor %}
+                </td>
+                <td>
+                    {% for med in atencion.tecnologia_salud %}
+                        {{ med.descripcion_medicamento }} - {{ med.dosis }} - {{ med.frecuencia }}<br>
+                    {% endfor %}
+                </td>
+                <td>
+                    {% for obs in atencion.observaciones %}
+                        {{ obs.fecha_observacion }}: {{ obs.codigo }} - {{ obs.valor_numero }} {{ obs.unidad }}<br>
+                    {% endfor %}
+                </td>
+            </tr>
+            {% endfor %}
+        {% else %}
+            <tr>
+                <td colspan="5" class="text-center text-muted">No hay registros en el rango seleccionado.</td>
+            </tr>
+        {% endif %}
+    </tbody>
+</table>
+
+<!-- Botón PDF -->
+<div class="mt-4 text-end">
+    <a href="/paciente/{{ paciente.documento_id }}/pdf?desde={{ desde }}&hasta={{ hasta }}" class="btn btn-danger">Descargar PDF</a>
+</div>
+
+{% endblock %}

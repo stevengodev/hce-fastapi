@@ -1,0 +1,493 @@
+<!-- medico.html, paciente.html, etc. -->
+{% extends "base.html" %}
+
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Atención Médica - Formulario Médico</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        .card-header {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .timeline {
+            border-left: 3px solid #0d6efd;
+            margin-left: 15px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .timeline-event {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .timeline-event::before {
+            content: "";
+            position: absolute;
+            left: -9px;
+            top: 0;
+            width: 18px;
+            height: 18px;
+            background-color: #0d6efd;
+            border-radius: 50%;
+            border: 3px solid white;
+        }
+
+        .timeline-date {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #6c757d;
+            margin-bottom: 5px;
+        }
+
+        .required::after {
+            content: " *";
+            color: #dc3545;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container mt-4">
+        <h2 class="mb-4 text-primary">
+            <i class="fas fa-stethoscope me-2"></i>Atención Médica
+        </h2>
+
+        <!-- Selección de Atención -->
+        <div class="mb-4">
+            <label for="paciente" class="form-label fw-semibold required">Seleccione la Atención</label>
+            <select id="paciente" class="form-select" required>
+                <option value="">-- Seleccione una atención --</option>
+            </select>
+        </div>
+
+        <!-- Diagnósticos -->
+        <div class="card mb-4 shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <i class="fas fa-notes-medical me-2"></i>Diagnósticos
+            </div>
+            <div class="card-body">
+                <form id="diagnostico-form" class="row g-3">
+
+                    <!-- Diagnóstico de Ingreso
+                    <div class="border rounded p-4 mb-4 bg-light">
+                        <h5 class="text-primary mb-3">
+                            <i class="fas fa-sign-in-alt me-2"></i>Diagnóstico de Ingreso
+                        </h5>
+                        <div class="row g-3">
+                            <div class="col-md-3">
+                                <label class="form-label required">Código CIE-10</label>
+                                <input type="text" class="form-control" id="codigoIngreso" required placeholder="I10">
+                            </div>
+                            <div class="col-md-5">
+                                <label class="form-label required">Descripción</label>
+                                <input type="text" class="form-control" id="descIngreso" required
+                                    placeholder="Hipertensión esencial">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label required">Tipo</label>
+                                <select id="tipoIngreso" class="form-select" required>
+                                    <option value="Presuntivo">Presuntivo</option>
+                                    <option value="Confirmado" selected>Confirmado</option>
+                                    <option value="Principal">Principal</option>
+                                    <option value="Secundario">Secundario</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div> -->
+                    <!-- Dianostico de Egreso  -->
+                    <!-- <div class="border rounded p-4 bg-white">
+                        <h5 class="text-success mb-3">
+                            <i class="fas fa-sign-out-alt me-2"></i>Diagnóstico de Egreso
+                        </h5>
+                        <div class="row g-3">
+                            <div class="col-md-3">
+                                <label class="form-label">Código CIE-10</label>
+                                <input type="text" class="form-control" id="codigoEgreso" placeholder="I10">
+                            </div>
+                            <div class="col-md-5">
+                                <label class="form-label">Descripción</label>
+                                <input type="text" class="form-control" id="descEgreso"
+                                    placeholder="Hipertensión esencial (controlada)">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Tipo</label>
+                                <select id="tipoEgreso" class="form-select">
+                                    <option value="">-- Sin especificar --</option>
+                                    <option value="Definitivo">Definitivo</option>
+                                    <option value="Confirmado">Confirmado</option>
+                                    <option value="Principal">Principal</option>
+                                    <option value="Secundario">Secundario</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>  -->
+
+                    <div class="col-md-3">
+                        <label for="codigoDiagnostico" class="form-label required">Código ICD-10</label>
+                        <input type="text" class="form-control" id="codigoDiagnostico" required placeholder="I10">
+                    </div>
+
+                    <div class="col-md-5">
+                        <label for="descripcionDiagnostico" class="form-label required">Descripción</label>
+                        <input type="text" class="form-control" id="descripcionDiagnostico" required
+                            placeholder="Hipertensión esencial">
+                    </div>
+                    <div class="col-md-2">
+                        <label for="estadoClinico" class="form-label">Estado</label>
+                        <select id="estadoClinico" class="form-select">
+                            <option value="active">Activo</option>
+                            <option value="resolved">Resuelto</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label for="fechaDiagnostico" class="form-label required">Fecha</label>
+                        <input type="datetime-local" class="form-control" id="fechaDiagnostico" required>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Observaciones -->
+        <div class="card mb-4 shadow-sm">
+            <div class="card-header bg-info text-white">
+                <i class="fas fa-eye-dropper me-2"></i>Observaciones Clínicas
+            </div>
+            <div class="card-body">
+                <form id="observacion-form" class="row g-3">
+                    <div class="col-md-3">
+                        <label for="codigoObservacion" class="form-label required">Código/Tipo</label>
+                        <input type="text" class="form-control" id="codigoObservacion" required
+                            placeholder="TA, FC, Glucosa">
+                    </div>
+                    <div class="col-md-5">
+                        <label for="descripcionObservacion" class="form-label required">Descripción</label>
+                        <input type="text" class="form-control" id="descripcionObservacion" required
+                            placeholder="Tensión arterial">
+                    </div>
+                    <div class="col-md-2">
+                        <label for="valorObservacion" class="form-label required">Valor</label>
+                        <input type="number" step="0.01" class="form-control" id="valorObservacion" required>
+                    </div>
+                    <div class="col-md-2">
+                        <label for="unidadObservacion" class="form-label required">Unidad</label>
+                        <input type="text" class="form-control" id="unidadObservacion" required placeholder="mmHg">
+                    </div>
+                    <div class="col-md-12">
+                        <label for="fechaObservacion" class="form-label required">Fecha y Hora</label>
+                        <input type="datetime-local" class="form-control" id="fechaObservacion" required>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Tratamiento -->
+        <div class="card mb-4 shadow-sm">
+            <div class="card-header bg-success text-white">
+                <i class="fas fa-pills me-2"></i>Tratamiento / Medicamentos
+            </div>
+            <div class="card-body">
+                <form id="tratamiento-form" class="row g-3">
+                    <div class="col-md-4">
+                        <label for="medicamento" class="form-label required">Medicamento</label>
+                        <input type="text" class="form-control" id="medicamento" required
+                            placeholder="Lisinopril 10 mg">
+                    </div>
+                    <div class="col-md-2">
+                        <label for="dosis" class="form-label required">Dosis</label>
+                        <input type="number" step="0.01" class="form-control" id="dosis" required>
+                    </div>
+                    <div class="col-md-2">
+                        <label for="unidadDosis" class="form-label required">Unidad</label>
+                        <input type="text" class="form-control" id="unidadDosis" required placeholder="mg">
+                    </div>
+                    <div class="col-md-2">
+                        <label for="viaAdministracion" class="form-label">Vía</label>
+                        <input type="text" class="form-control" id="viaAdministracion" value="Oral">
+                    </div>
+                    <div class="col-md-2">
+                        <label for="frecuencia" class="form-label required">Frecuencia</label>
+                        <input type="text" class="form-control" id="frecuencia" required placeholder="Cada 24h">
+                    </div>
+                    <div class="col-md-2">
+                        <label for="duracion" class="form-label">Duración (días)</label>
+                        <input type="number" class="form-control" id="duracion" placeholder="30">
+                    </div>
+                    <div class="col-md-4">
+                        <label for="fechaAdministracion" class="form-label required">Fecha Inicio</label>
+                        <input type="datetime-local" class="form-control" id="fechaAdministracion" required>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="d-grid mb-5">
+            <button id="btnGuardar" class="btn btn-primary btn-lg" disabled>
+                <span class="spinner-border spinner-border-sm d-none" role="status" id="loadingSpinner"></span>
+                <i class="fas fa-save me-2"></i>
+                <span id="btnText">Seleccione una atención para continuar</span>
+            </button>
+        </div>
+
+        <!-- Timeline + Barra de búsqueda -->
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3 class="mb-0 text-secondary">
+                <i class="fas fa-history me-2"></i>Antecedentes Médicos
+            </h3>
+            <div class="input-group" style="width: 300px;">
+                <input type="text" id="buscarDocumento" class="form-control form-control-sm"
+                    placeholder="Buscar por documento...">
+                <button class="btn btn-outline-primary btn-sm" id="btnBuscarHistorial">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="timeline" id="timeline">
+            <p class="text-muted">Ingrese un documento para ver el historial completo.</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const Toast = Swal.mixin({
+            toast: true,
+            position: 'top-end',
+            showConfirmButton: false,
+            timer: 3000,
+            timerProgressBar: true
+        });
+
+        async function postData(url, data) {
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+            if (!response.ok) {
+                const error = await response.json().catch(() => ({ detail: "Error desconocido" }));
+                throw new Error(error.detail || `Error ${response.status}`);
+            }
+            return response.json();
+        }
+
+        async function cargarAtenciones() {
+            try {
+                const resp = await fetch("/atenciones/");
+                if (!resp.ok) throw new Error("No se pudieron cargar las atenciones");
+
+                const data = await resp.json();
+                const select = document.getElementById("paciente");
+                select.innerHTML = '<option value="">-- Seleccione una atención --</option>';
+
+                if (!data.entry || data.entry.length === 0) {
+                    select.innerHTML += "<option disabled>No hay atenciones registradas</option>";
+                    return;
+                }
+
+                data.entry.forEach(item => {
+                    const e = item.resource;
+                    const patientId = e.subject?.reference?.replace("Patient/", "") || "Desconocido";
+                    const fecha = e.period?.start ? new Date(e.period.start).toLocaleString() : "Sin fecha";
+
+                    const opt = document.createElement("option");
+                    opt.value = e.id;
+                    // opt.dataset.patientId = patientId;
+
+                    opt.dataset.patientId = patientId;  // ← viejo
+                    opt.dataset.documentoId = e.subject?.reference?.replace("Patient/", "");  // ← nuevo
+                    opt.textContent = `Atención #${e.id} | Paciente ${opt.dataset.documentoId} | ${fecha}`;
+
+                    opt.textContent = `Atención #${e.id} | Paciente ${patientId} | ${fecha}`;
+                    select.appendChild(opt);
+                });
+
+            } catch (err) {
+                Toast.fire({ icon: 'error', title: 'Error al cargar atenciones' });
+                console.error(err);
+            }
+        }
+
+        // Habilitar botón cuando se selecciona atención
+        document.getElementById("paciente").addEventListener("change", function () {
+            const btn = document.getElementById("btnGuardar");
+            const text = document.getElementById("btnText");
+            if (this.value) {
+                btn.disabled = false;
+                text.textContent = "Guardar Atención";
+            } else {
+                btn.disabled = true;
+                text.textContent = "Seleccione una atención para continuar";
+            }
+        });
+
+        // Fecha por defecto: ahora
+        document.querySelectorAll('input[type="datetime-local"]').forEach(input => {
+            if (!input.value) {
+                const now = new Date();
+                now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+                input.value = now.toISOString().slice(0, 16);
+            }
+        });
+
+        document.getElementById("btnGuardar").addEventListener("click", async () => {
+            const select = document.getElementById("paciente");
+            if (!select.value) {
+                Swal.fire("Error", "Debe seleccionar una atención", "warning");
+                return;
+            }
+
+            const atencionId = select.value;
+            const pacienteId = select.selectedOptions[0].dataset.patientId;
+            const btn = document.getElementById("btnGuardar");
+            const spinner = document.getElementById("loadingSpinner");
+            const btnText = document.getElementById("btnText");
+
+            btn.disabled = true;
+            spinner.classList.remove("d-none");
+            btnText.textContent = "Guardando...";
+
+            try {
+                // === Diagnóstico ===
+                await postData("/diagnosticos/", {
+                    paciente_fhir_id: pacienteId,
+                    atencion_fhir_id: atencionId,
+                    diagnostico_ingreso: document.getElementById("descripcionDiagnostico").value.trim(),
+                    codigo: document.getElementById("codigoDiagnostico").value.trim(),
+                    estado_clinico: document.getElementById("estadoClinico").value,
+                    fecha: new Date(document.getElementById("fechaDiagnostico").value).toISOString()
+                });
+
+                // === Observación ===
+                await postData("/observaciones/", {
+                    paciente_fhir_id: pacienteId,
+                    atencion_fhir_id: atencionId,
+                    codigo_observacion: document.getElementById("codigoObservacion").value.trim(),
+                    descripcion: document.getElementById("descripcionObservacion").value.trim(),
+                    valor: parseFloat(document.getElementById("valorObservacion").value),
+                    unidad: document.getElementById("unidadObservacion").value.trim(),
+                    fecha: new Date(document.getElementById("fechaObservacion").value).toISOString()
+                });
+
+                // === Tratamiento ===
+                await postData("/tratamientos/", {
+                    paciente_fhir_id: pacienteId,
+                    atencion_fhir_id: atencionId,
+                    medicamento: document.getElementById("medicamento").value.trim(),
+                    dosis: parseFloat(document.getElementById("dosis").value),
+                    unidad: document.getElementById("unidadDosis").value.trim(),
+                    via: document.getElementById("viaAdministracion").value.trim() || "Oral",
+                    frecuencia: document.getElementById("frecuencia").value.trim(),
+                    duracion: parseInt(document.getElementById("duracion").value) || null,
+                    fecha: new Date(document.getElementById("fechaAdministracion").value).toISOString()
+                });
+
+                Swal.fire({
+                    icon: 'success',
+                    title: '¡Éxito!',
+                    text: 'Atención médica registrada correctamente',
+                    timer: 3000
+                });
+
+                // Limpiar formularios
+                document.querySelectorAll("input, select").forEach(el => {
+                    if (el.type !== "hidden" && el.id !== "paciente") el.value = "";
+                });
+
+            } catch (error) {
+                console.error("Error al guardar:", error);
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error al guardar',
+                    text: error.message || "Ocurrió un problema al registrar la atención"
+                });
+            } finally {
+                btn.disabled = false;
+                spinner.classList.add("d-none");
+                btnText.textContent = "Guardar Atención";
+            }
+        });
+
+        // Cargar al iniciar
+        window.addEventListener("DOMContentLoaded", cargarAtenciones);
+
+// Cargar historial por documento
+async function cargarHistorialPorDocumento() {
+    const documento = document.getElementById("buscarDocumento").value.trim();
+    const timeline = document.getElementById("timeline");
+
+    if (!documento) {
+        timeline.innerHTML = `<p class="text-muted">Ingrese un número de documento para ver el historial.</p>`;
+        return;
+    }
+
+    timeline.innerHTML = `<p class="text-info"><i class="fas fa-spinner fa-spin"></i> Cargando historial...</p>`;
+
+    try {
+        const resp = await fetch(`/historial/paciente/${documento}`);
+        if (!resp.ok) {
+            if (resp.status === 404) {
+                timeline.innerHTML = `<p class="text-warning">No se encontró paciente con documento ${documento}</p>`;
+                return;
+            }
+            throw new Error("Error del servidor");
+        }
+
+        const data = await resp.json();
+        timeline.innerHTML = "";
+
+        if (data.eventos.length === 0) {
+            timeline.innerHTML = `<p class="text-muted">No hay antecedentes registrados para este paciente.</p>`;
+            return;
+        }
+
+        data.eventos.forEach(e => {
+            const fecha = new Date(e.fecha).toLocaleString("es-CO", {
+                day: "2-digit", month: "short", year: "numeric",
+                hour: "2-digit", minute: "2-digit"
+            });
+
+            const card = document.createElement("div");
+            card.className = "timeline-event";
+            card.innerHTML = `
+                <div class="timeline-date">${fecha}</div>
+                <div class="card border-start border-${e.color} border-4 shadow-sm mb-3">
+                    <div class="card-body py-3">
+                        <h6 class="card-title mb-2">
+                            <i class="fas ${e.icono} me-2"></i>
+                            <strong>${e.titulo}</strong>
+                        </h6>
+                        ${e.detalle ? `<p class="mb-0 text-muted small">${e.detalle}</p>` : ""}
+                    </div>
+                </div>
+            `;
+            timeline.appendChild(card);
+        });
+
+    } catch (err) {
+        console.error(err);
+        timeline.innerHTML = `<p class="text-danger">Error al cargar el historial</p>`;
+    }
+}
+
+// Eventos
+document.getElementById("btnBuscarHistorial").addEventListener("click", cargarHistorialPorDocumento);
+document.getElementById("buscarDocumento").addEventListener("keypress", (e) => {
+    if (e.key === "Enter") cargarHistorialPorDocumento();
+});
+
+    </script>
+</body>
+
+</html>
+{% endblock %}

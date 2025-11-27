@@ -1,0 +1,60 @@
+services:
+  app:
+    image: middleware-citus:1.0
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://postgres:postgres@postgres:5432/hce_db
+      - FHIR_URL=http://hapi:8080/fhir
+    depends_on:
+      - postgres
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --loop asyncio
+
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_DB: hce_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  postgres-fhir:
+    image: postgres:15-alpine
+    container_name: postgres-fhir            # optional, makes debugging easier
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_DB: fhir_db                    # this creates the DB
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d fhir_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  hapi:
+    image: hapiproject/hapi:latest
+    environment:
+      spring.datasource.url: jdbc:postgresql://postgres-fhir:5432/fhir_db   # ← FIXED
+      spring.datasource.username: postgres
+      spring.datasource.password: postgres
+      spring.datasource.driverClassName: org.postgresql.Driver
+      spring.jpa.properties.hibernate.dialect: ca.uhn.fhir.jpa.model.dialect.HapiFhirPostgres94Dialect
+      hapi.fhir.fhir_version: R4
+
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres-fhir:
+        condition: service_healthy          # ← wait for DB to be really ready
+    

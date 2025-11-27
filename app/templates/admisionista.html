@@ -1,0 +1,351 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="h2 text-primary mb-1">
+                        <i class="fas fa-user-md me-2"></i>Panel del Admisionista
+                    </h1>
+                    <p class="text-muted mb-0">Registro de Pacientes y Admisión a Servicios</p>
+                </div>
+                <div class="badge bg-success fs-6">
+                    <i class="fas fa-hospital me-1"></i>Sistema HCEU
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="card-title mb-0"> <i class="fas fa-search me-2"></i>Buscar Paciente </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3 align-items-end">
+                        <div class="col-md-8"> <label class="form-label fw-semibold">Documento del Paciente</label>
+                            <input type="number" id="search_documento" class="form-control form-control-lg"
+                                placeholder="Ingrese número de documento" required>
+                        </div>
+                        <div class="col-md-4"> <button type="button" id="btnBuscar"
+                                class="btn btn-primary btn-lg w-100"> <i class="fas fa-search me-2"></i>Buscar Paciente
+                            </button> </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+
+        <!-- Formulario completo de Paciente -->
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-success text-white">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-user-plus me-2"></i>Registrar / Actualizar Paciente
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form id="paciente-form">
+
+                        <!-- Input para almacenar el ID FHIR al momento de actualizar-->
+
+                        <div>
+                            <label>ID del paciente (Util para edicion)</label>
+                            <input type="text" readonly id="fhir_id" name="fhir_id" value="">
+                        </div>
+
+                        <!-- Documento y Nombre -->
+                        <div class="row mb-3">
+                            <div class="col-md-6"> <label class="form-label fw-semibold">Documento *</label> <input
+                                    name="documento_id" type="number" class="form-control" required
+                                    placeholder="Número de documento" id="documento_id"> </div>
+                            <div class="col-md-6"> <label class="form-label fw-semibold">Nombre Completo *</label>
+                                <input name="nombre_completo" type="text" class="form-control" required
+                                    placeholder="Nombre completo del paciente" id="nombre_completo">
+                            </div>
+                        </div> <!-- Información Personal -->
+                        <div class="row mb-3">
+                            <div class="col-md-4"> <label class="form-label fw-semibold">País de Nacionalidad *</label>
+                                <input name="pais_nacionalidad" type="text" class="form-control" required
+                                    placeholder="Ej: Colombia" id="pais_nacionalidad">
+                            </div>
+                            <div class="col-md-4"> <label class="form-label fw-semibold">Fecha de Nacimiento *</label>
+                                <input name="fecha_nacimiento" type="date" class="form-control" required
+                                    id="fecha_nacimiento">
+                            </div>
+                            <div class="col-md-4"> <label class="form-label fw-semibold">Edad</label> <input name="edad"
+                                    type="number" readonly class="form-control" placeholder="Años" id="edad"> </div>
+                        </div> <!-- Sexo y Género -->
+                        <div class="row mb-3">
+                            <div class="col-md-4"> <label class="form-label fw-semibold">Sexo *</label> <select
+                                    name="sexo" class="form-select" required id="sexo">
+                                    <option value="">Seleccionar...</option>
+                                    <option value="F">Femenino</option>
+                                    <option value="M">Masculino</option>
+                                </select> </div>
+                            <div class="col-md-4"> <label class="form-label fw-semibold">Género</label> <input
+                                    name="genero" class="form-control" type="text" placeholder="Identidad de género"
+                                    id="genero"> </div>
+                            <div class="col-md-4"> <label class="form-label fw-semibold">Ocupación</label> <input
+                                    name="ocupacion" class="form-control" type="text" placeholder="Ocupación actual"
+                                    id="ocupacion"> </div>
+                        </div> <!-- Voluntad y Discapacidad -->
+                        <div class="row mb-3">
+                            <div class="col-md-6"> <label class="form-label fw-semibold">Voluntad Anticipada</label>
+                                <select name="voluntad_anticipada" class="form-select" id="voluntad_anticipada">
+                                    <option value="false">No</option>
+                                    <option value="true">Sí</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6"> <label class="form-label fw-semibold">Categoría de
+                                    Discapacidad</label> <input name="categoria_discapacidad" class="form-control"
+                                    type="text" placeholder="Tipo de discapacidad" id="categoria_discapacidad"> </div>
+                        </div>
+                        <!-- Ubicación -->
+                        <div class="row mb-3">
+                            <div class="col-md-4"> <label class="form-label fw-semibold">País de Residencia</label>
+                                <input name="pais_residencia" class="form-control" type="text"
+                                    placeholder="País de residencia" id="pais_residencia">
+                            </div>
+                            <div class="col-md-4"> <label class="form-label fw-semibold">Municipio de Residencia</label>
+                                <input name="municipio_residencia" class="form-control" type="text"
+                                    placeholder="Municipio" id="municipio_residencia">
+                            </div>
+                            <div class="col-md-4"> <label class="form-label fw-semibold">Etnia</label> <input
+                                    name="etnia" class="form-control" type="text" placeholder="Grupo étnico" id="etnia">
+                            </div>
+                        </div> <!-- Información Adicional -->
+                        <div class="row mb-4">
+                            <div class="col-md-6"> <label class="form-label fw-semibold">Comunidad Étnica</label> <input
+                                    name="comunidad_etnica" class="form-control" type="text"
+                                    placeholder="Comunidad étnica específica" id="comunidad_etnica"> </div>
+                            <div class="col-md-6"> <label class="form-label fw-semibold">Zona de Residencia</label>
+                                <input name="zona_residencia" class="form-control" type="text"
+                                    placeholder="Zona urbana/rural" id="zona_residencia">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-success btn-lg w-100">
+                            <i class="fas fa-save me-2"></i>Registrar Paciente
+                        </button>
+
+                        <button type="reset" class="btn btn-secondary btn-lg w-100 mt-2">
+                            <i class="fas fa-save me-2"></i>Nuevo
+                        </button>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Formulario completo de Ingreso -->
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-info text-white">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-procedures me-2"></i>Registrar Ingreso
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form id="atencion-form">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Documento del Paciente *</label>
+                            <input name="documento_id" type="number" class="form-control" required
+                                placeholder="Documento del paciente a atender">
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Entidad de Salud *</label>
+                                <input name="entidad_salud" class="form-control" required
+                                    placeholder="Nombre de la entidad">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Fecha de Ingreso *</label>
+                                <input name="fecha_ingreso" type="datetime-local" class="form-control" required>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Modalidad de Entrega *</label>
+                                <input name="modalidad_entrega" class="form-control" required
+                                    placeholder="Ej: Consulta externa">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Entorno de Atención *</label>
+                                <input name="entorno_atencion" class="form-control" required
+                                    placeholder="Ej: Hospitalización">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Vía de Ingreso</label>
+                                <input name="via_ingreso" class="form-control" placeholder="Cómo ingresó el paciente">
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Causa de Atención</label>
+                            <textarea name="causa_atencion" class="form-control" rows="3"
+                                placeholder="Describa el motivo de la atención..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg w-100">
+                            <i class="fas fa-clipboard-check me-2"></i>Registrar Atención
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    async function postData(url = '', data = {}) {
+        const response = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+        return response.json();
+    }
+
+    document.getElementById('paciente-form').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const formData = Object.fromEntries(new FormData(this).entries());
+
+        // Convertir valores booleanos y números según el esquema
+        formData.voluntad_anticipada = formData.voluntad_anticipada === "true";
+        formData.documento_id = parseInt(formData.documento_id);
+
+        try {
+            const result = await postData('/patients/', formData);
+            Swal.fire({
+                icon: 'success',
+                title: 'Paciente registrado/actualizado',
+                text: `Exito al guardar el paciente`,
+                showConfirmButton: true
+            });
+            this.reset();
+
+        } catch (err) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: err.message || 'No se pudo guardar el paciente'
+            });
+        }
+    });
+
+    document.getElementById("atencion-form").addEventListener("submit", async (e) => {
+
+        e.preventDefault();
+
+        const form = e.target;
+        const formData = Object.fromEntries(new FormData(form).entries());
+
+        // Ajustes de tipos
+        const documento_id = parseInt(formData.documento_id);
+
+        // Convertir fecha a ISO si viene como datetime-local
+        if (formData.fecha_ingreso) {
+            formData.fecha_ingreso = new Date(formData.fecha_ingreso).toISOString();
+        }
+
+        try {
+
+            const responseFhir = await fetch(`http://localhost:8080/fhir/Patient?identifier=${documento_id}`);
+            const dataFhir = await responseFhir.json();
+
+            if (!dataFhir.entry || dataFhir.entry.length === 0) {
+                throw new Error("Paciente no encontrado en FHIR");
+            }
+
+            const patientFhirId = dataFhir.entry[0].resource.id;
+            formData.documento_id = documento_id;
+            formData.paciente_fhir_id = patientFhirId;
+
+            const result = await postData('/atenciones/', formData);
+
+
+            Swal.fire({
+                icon: 'success',
+                title: 'Ingreso registrado',
+                text: 'Ingreso del paciente registrado con éxito',
+                showConfirmButton: true
+            });
+            form.reset();
+
+
+        } catch (err) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: err.message || 'No se pudo registrar el ingreso'
+            });
+        }
+
+    });
+
+    document.getElementById("btnBuscar").addEventListener("click", async () => {
+        const documento = document.getElementById("search_documento").value.trim();
+        if (!documento) {
+            Swal.fire({ icon: "warning", title: "Ingrese un documento" });
+            return;
+        }
+
+        try {
+
+            const response = await fetch(`/patients/${documento}`)
+            const responseFhir = await fetch(`http://localhost:8080/fhir/Patient?identifier=${documento}`);
+
+            const data = await response.json();
+            const dataFhir = await responseFhir.json();
+
+            if (!data) {
+                Swal.fire({ icon: "info", title: "Paciente no encontrado" });
+                return;
+            }
+
+            // Tomamos el primer paciente encontrado
+            const patient = data;
+
+            // Este id hay que guardarlo en un input hidden para usarlo al actualizar
+            const hapiFhirId = dataFhir.entry[0].resource.id;
+            document.getElementById("fhir_id").value = hapiFhirId;
+
+            // Mapear campos FHIR al formulario
+            document.getElementById("documento_id").value = patient.documento_id || "";
+            document.getElementById("nombre_completo").value = patient.nombre_completo || "";
+            document.getElementById("edad").value = patient.edad || "";
+            document.getElementById("fecha_nacimiento").value = patient.fecha_nacimiento || "";
+            document.getElementById("sexo").value = patient.sexo === "Masculino" ? "M" : "F";
+            document.getElementById("genero").value = patient.genero || "";
+            document.getElementById("ocupacion").value = patient.ocupacion || "";
+            document.getElementById("voluntad_anticipada").value = patient.voluntad_anticipada?.toString() || "false";
+            document.getElementById("categoria_discapacidad").value = patient.categoria_discapacidad || "";
+            document.getElementById("etnia").value = patient.etnia || "";
+            document.getElementById("pais_nacionalidad").value = patient.pais_nacionalidad || "";
+            document.getElementById("municipio_residencia").value = patient.municipio_residencia || "";
+            document.getElementById("pais_residencia").value = patient.pais_residencia || "";
+            document.getElementById("comunidad_etnica").value = patient.comunidad_etnica || "";
+            document.getElementById("zona_residencia").value = patient.zona_residencia || "";
+
+            Swal.fire({ icon: "success", title: "Paciente cargado", text: "Ahora puede actualizar la información" });
+
+        } catch (err) {
+            Swal.fire({ icon: "error", title: "Error", text: err.message || "No se pudo buscar el paciente" });
+        }
+    });
+
+</script>
+{% endblock %}
